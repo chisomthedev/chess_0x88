@@ -35,6 +35,11 @@ const king = 6;
 const white = 7;
 const black = 8;
 
+const piecesRandom = {
+    [white]: new Array(7).fill().map(()=> new BigUint64Array(128)),
+    [black]: new Array(7).fill().map(()=> new BigUint64Array(128))
+};
+
 function sq128(sq) {
     return sq + (sq & ~7);
 }
@@ -49,6 +54,14 @@ const board = {};
 
 board.pieces = new Uint8Array(128);
 board.colors = new Uint8Array(128);
+
+board.pieceLists = {
+    //bitboards
+    [white]: new BigUint64Array(7), 
+    [black]: new BigUint64Array(7)
+};
+
+board.hash = 0n;
 
 function clearBoard() {
     let square;
@@ -69,4 +82,12 @@ function addPiece(square, piece, color) {
 function removePiece(square) {
     board.pieces[square] = empty;
     board.colors[square] = empty;
+}
+
+
+
+const random64Buffer = new BigUint64Array(1);
+
+function random64() {
+    return crypto.getRandomValues(random64Buffer)[0];
 }
