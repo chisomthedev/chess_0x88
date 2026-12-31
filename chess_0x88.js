@@ -72,6 +72,11 @@ function clearBoard() {
         board.pieces[square] = empty;
         board.colors[square] = empty;
     }
+
+    for (let piece = pawn; piece <= king; piece++) {
+        board.pieceLists[white][piece] = 0n;
+        board.pieceLists[black][piece] = 0n;
+    }
  
     board.hash = 0n;
 }
@@ -80,6 +85,7 @@ function addPiece(square, piece, color) {
     board.pieces[square] = piece;
     board.colors[square] = color;
     board.hash ^= piecesRandom[color][piece][square];
+    board.pieceLists[color][piece] |= 1n << BigInt(square);
 }
 
 function removePiece(square) {
@@ -89,6 +95,7 @@ function removePiece(square) {
     board.pieces[square] = empty;
     board.colors[square] = empty;
     board.hash ^= piecesRandom[color][piece][square];
+    board.pieceLists[color][piece] &= ~(1n << BigInt(square));
 }
 
 
