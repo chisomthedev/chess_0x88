@@ -72,16 +72,23 @@ function clearBoard() {
         board.pieces[square] = empty;
         board.colors[square] = empty;
     }
+ 
+    board.hash = 0n;
 }
 
 function addPiece(square, piece, color) {
     board.pieces[square] = piece;
     board.colors[square] = color;
+    board.hash ^= piecesRandom[color][piece][square];
 }
 
 function removePiece(square) {
+    let piece = board.pieces[square];
+    let color = board.colors[square];
+ 
     board.pieces[square] = empty;
     board.colors[square] = empty;
+    board.hash ^= piecesRandom[color][piece][square];
 }
 
 
@@ -90,4 +97,13 @@ const random64Buffer = new BigUint64Array(1);
 
 function random64() {
     return crypto.getRandomValues(random64Buffer)[0];
+}
+
+function initRandoms() {
+    for (let i = 0; i < 128; i++) {
+        for (let piece = pawn; piece <= king; piece++) {
+            piecesRandom[white][piece][i] = random64();
+            piecesRandom[black][piece][i] = random64();
+        }
+    }
 }
