@@ -1,4 +1,4 @@
- // A Chess Engine with an 0x88 Board Representation written in JavaScript
+ // A Chess Engine with a 0x88 Board Representation written in JavaScript
  // Copyright (C) 2026  Chisom Ukeh
 
 // This program is free software: you can redistribute it and/or modify
@@ -22,6 +22,8 @@ const a5 = 64,  b5 = 65,  c5 = 66,  d5 = 67,  e5 = 68,  f5 = 69,  g5 = 70,  h5 =
 const a6 = 80,  b6 = 81,  c6 = 82,  d6 = 83,  e6 = 84,  f6 = 85,  g6 = 86,  h6 = 87;
 const a7 = 96,  b7 = 97,  c7 = 98,  d7 = 99,  e7 = 100, f7 = 101, g7 = 102, h7 = 103;
 const a8 = 112, b8 = 113, c8 = 114, d8 = 115, e8 = 116, f8 = 117, g8 = 118, h8 = 119;
+
+const noSq = -1;
 
 const empty = 0;
 
@@ -97,6 +99,45 @@ function removePiece(square) {
     board.hash ^= piecesRandom[color][piece][square];
     board.pieceLists[color][piece] &= ~(1n << BigInt(square));
 }
+
+function parseFen(fenStr) {
+    let parts = fenStr.split(" ");
+    
+    let rank = 7;
+    let file = 0;
+    let square = noSq;
+    
+    
+    for (let char of parts[0]) {
+        square = file + rank * 16;
+        
+        switch (char) {
+            case "P": board.pieces[square] = pawn;   board.colors[square] = white; file++; break;
+            case "N": board.pieces[square] = knight; board.colors[square] = white; file++; break;
+            case "B": board.pieces[square] = bishop; board.colors[square] = white; file++; break;
+            case "R": board.pieces[square] = rook;   board.colors[square] = white; file++; break;
+            case "Q": board.pieces[square] = queen;  board.colors[square] = white; file++; break;
+            case "K": board.pieces[square] = king;   board.colors[square] = white; file++; break;
+            case "p": board.pieces[square] = pawn;   board.colors[square] = black; file++; break;
+            case "n": board.pieces[square] = knight; board.colors[square] = black; file++; break;
+            case "b": board.pieces[square] = bishop; board.colors[square] = black; file++; break;
+            case "r": board.pieces[square] = rook;   board.colors[square] = black; file++; break;
+            case "q": board.pieces[square] = queen;  board.colors[square] = black; file++; break;
+            case "k": board.pieces[square] = king;   board.colors[square] = black; file++; break;
+            
+            default: {
+                if (Number.isInteger(parseFloat(char, 10)))
+                    file += parseFloat(char, 10);
+                    
+                if (char == "/") {
+                    rank--;
+                    file = 0;
+                }
+            }
+        }
+    }
+}
+
 
 
 
