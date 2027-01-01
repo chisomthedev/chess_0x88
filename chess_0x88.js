@@ -126,8 +126,8 @@ function parseFen(fenStr) {
             case "k": board.pieces[square] = king;   board.colors[square] = black; file++; break;
             
             default: {
-                if (Number.isInteger(parseFloat(char, 10)))
-                    file += parseFloat(char, 10);
+                if (Number.isInteger(parseInt(char)))
+                    file += parseInt(char);
                     
                 if (char == "/") {
                     rank--;
